@@ -537,7 +537,9 @@ def find_spanning_type(type1, type2):
         # if it returns an arbitrary int type here
         return py_object_type
     else:
-        result_type = PyrexTypes.spanning_type(type1, type2)
+        result_type = PyrexTypes.independent_spanning_type(type1, type2)
+        if result_type is PyrexTypes.error_type:
+            result_type = py_object_type
     if result_type in (PyrexTypes.c_double_type, PyrexTypes.c_float_type,
                        Builtin.float_type):
         # Python's float type is just a C double, so it's safe to

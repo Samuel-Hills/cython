@@ -265,6 +265,34 @@ def multiple_assignments():
     assert typeof(d) == "bytes object", typeof(d)
 
 
+def preserve_int_in_mixed_assignment(value):
+    """
+    >>> preserve_int_in_mixed_assignment("12345678901234567891")
+    12345678901234567891
+    >>> preserve_int_in_mixed_assignment("3")
+    3
+    >>> preserve_int_in_mixed_assignment("")
+    0.0
+    """
+    total = 0.0
+    if value:
+        total = int(value)
+    return total
+
+
+def preserve_int_after_float_loop(value):
+    """
+    >>> preserve_int_after_float_loop("12345678901234567891")
+    12345678901234567891
+    >>> preserve_int_after_float_loop("3")
+    3
+    """
+    for item in (1.5, 2.5):
+        pass
+    item = int(value)
+    return item
+
+
 def arithmetic():
     """
     >>> arithmetic()
