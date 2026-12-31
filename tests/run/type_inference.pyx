@@ -1,5 +1,7 @@
 # cython: infer_types = True
 # cython: language_level=3
+# tag: gh8192
+# ticket: 8192
 
 # Also see type_inference_ll2.pyx for the same tests with language_level=2
 
